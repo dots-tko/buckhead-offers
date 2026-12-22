@@ -1,0 +1,68 @@
+/* TKO Suites site navigation (same as the new homepage). Shared: header, Locations dropdown, mobile menu. */
+:root { --blue:#005c9f; --navy:#142b5e; --ink:#20394b; --muted:#58616c; --border:#dce4eb; --yellow:#f2c94c;
+  --heading:"Plus Jakarta Sans", system-ui, sans-serif; --nav:"Josefin Sans", system-ui, sans-serif; }
+.site-header, .site-header *, .mobile-menu, .mobile-menu * { box-sizing: border-box; }
+.site-header img, .mobile-menu img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--navy); }
+.header-bar { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 18px 48px; max-width: 1440px; margin: 0 auto; }
+.logo img { width: 180px; height: auto; }
+.main-nav { display: flex; align-items: center; gap: 20px; }
+.nav-link { font-family: var(--nav); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #fff; text-decoration: none; background: none; border: 0; padding: 6px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.nav-link:hover { color: var(--yellow); }
+.nav-link svg { transition: transform .2s; }
+.nav-link[aria-expanded="true"] svg { transform: rotate(180deg); }
+.header-actions { display: flex; align-items: center; gap: 20px; }
+.account { color: #fff; display: inline-flex; }
+.account:hover { color: var(--yellow); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--heading); font-weight: 700; text-decoration: none; border-radius: 4px; cursor: pointer; border: 0; }
+.btn-book { background: var(--yellow); color: var(--navy); font-size: 15px; letter-spacing: .04em; text-transform: uppercase; padding: 14px 24px; border-radius: 8px; white-space: nowrap; }
+.btn-book:hover, .btn-search:hover { background: #ffd95e; }
+.menu-toggle { display: none; background: none; border: 0; color: #fff; padding: 4px; cursor: pointer; }
+
+/* Locations dropdown (desktop) */
+.loc-panel { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 12px 24px rgba(20,43,94,.12); display: none; }
+.loc-panel.open { display: block; }
+.loc-panel-inner { max-width: 1440px; margin: 0 auto; padding: 32px 48px 28px; }
+.loc-title { font-family: var(--nav); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+.loc-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+.loc-state a.state { font-family: var(--nav); font-weight: 700; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); text-decoration: none; }
+.loc-state ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.loc-state li a { color: var(--ink); text-decoration: none; font-size: 16px; line-height: 1.6; }
+.loc-state a:hover { text-decoration: underline; }
+.loc-all { display: inline-block; margin-top: 24px; font-family: var(--nav); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
+
+/* Mobile menu */
+.mobile-menu { display: none; }
+
+/* ---------- Tablet: collapse the nav before it runs out of room ---------- */
+@media (max-width: 1199px) {
+  .main-nav, .header-actions .account { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .loc-panel { display: none !important; }
+  .mobile-menu { position: fixed; inset: 0; z-index: 100; background: var(--navy); overflow-y: auto; display: none; flex-direction: column; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu .header-bar { padding: 14px 20px; width: 100%; margin: 0; }
+  .mobile-menu .logo img { width: 132px; }
+  .mm-list { list-style: none; margin: 0; padding: 8px 20px 0; }
+  .mm-list > li { border-bottom: 1px solid rgba(255,255,255,.15); }
+  .mm-list > li > a, .mm-acc { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px 0; font-family: var(--nav); font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: #fff; text-decoration: none; background: none; border: 0; cursor: pointer; }
+  .mm-acc svg { transition: transform .2s; }
+  .mm-acc[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .mm-states { display: none; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 0 16px; list-style: none; margin: 0; }
+  .mm-states.open { display: grid; }
+  .mm-states a { color: #fff; opacity: .85; text-decoration: none; font-size: 15px; }
+  .mm-states .all a { font-family: var(--nav); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--yellow); opacity: 1; }
+  .mm-actions { display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 32px; }
+  .mm-actions .btn-book { padding: 14px; border-radius: 6px; }
+  .mm-login { border: 1px solid #fff; border-radius: 6px; color: #fff; padding: 13px; font-family: var(--nav); font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 8px; }
+}
+
+@media (max-width: 767px) {
+  .site-header .header-bar { padding: 14px 20px; gap: 12px; }
+  .logo img { width: 132px; }
+  .header-actions { gap: 14px; }
+  .header-actions .btn-book { font-size: 13px; padding: 9px 14px; }
+  .loc-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 1023px) { .loc-grid { grid-template-columns: repeat(4, 1fr); } }

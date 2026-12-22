@@ -9,7 +9,9 @@
 <style>
 body{margin:0;background:#ffffff}
 a{color:#165cb3}a:hover{color:#112d63}
+@media (max-width: 767px){.offer-bar>:nth-child(n+2):not(:last-child){display:none}.offer-bar{gap:6px 12px!important;font-size:14px}.offer-bar>:first-child::after{content:" ·"}}
 </style>
+<link rel="stylesheet" href="css/nav.css">
 </head>
 <body>
 
@@ -17,7 +19,7 @@ a{color:#165cb3}a:hover{color:#112d63}
 
 <!-- Offer banner (site's banner style, all four offers) -->
 <div style="background: #005c9f; color: #ffffff; padding: 16px 16px 23px; font-family: 'Nunito', sans-serif; font-size: 16px">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; text-align: center">
+<div class="offer-bar" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; text-align: center">
 <span>2 months free for founding members</span>
 <span aria-hidden="true" style="opacity: 0.6">|</span>
 <span>Book a meeting room for 4+ hours, SAVE 10% on select dates</span>
@@ -28,24 +30,90 @@ a{color:#165cb3}a:hover{color:#112d63}
 </div>
 </div>
 
-<!-- Header (matches tkosuites.com) -->
-<header style="position: relative; background: #ffffff; min-height: 169px; overflow: hidden">
-<img src="images/header-shapes.png" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 568px; height: 144px; display: block; max-width: 80%; object-fit: cover; object-position: left top">
-<div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 33px 15px 33px 55px">
-<a href="https://www.tkosuites.com" aria-label="TKO Suites home" style="display: flex; align-items: center"><img src="images/tko-logo.png" alt="TKO Suites" style="height: 25px; width: auto; display: block"></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0; line-height: 25px; font-family: 'Josefin Sans', sans-serif; font-size: 14px; font-weight: 700">
-<a href="https://www.tkosuites.com/virtual-spaces" style="color: #005c9f; text-decoration: none; text-transform: uppercase; padding: 9px 5px">Virtual Space</a>
-<a href="https://www.tkosuites.com/office-space" style="color: #005c9f; text-decoration: none; text-transform: uppercase; padding: 9px 5px">Office Space</a>
-<a href="https://www.tkosuites.com/meeting-room" style="color: #005c9f; text-decoration: none; text-transform: uppercase; padding: 9px 5px">Meeting Rooms</a>
-<a href="https://www.tkosuites.com/results" style="color: #005c9f; text-decoration: none; text-transform: uppercase; padding: 9px 5px; display: flex; align-items: center; gap: 14px">Locations <svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6"><path d="M0 0h10L5 6z" fill="#005c9f"></path></svg></a>
-<a href="https://www.tkosuites.com/enterprise" style="color: #005c9f; text-decoration: none; text-transform: uppercase; padding: 9px 5px">Enterprise</a>
-<a href="https://www.tkosuites.com/contact" style="color: #005c9f; text-decoration: none; text-transform: uppercase; padding: 9px 5px">Contact</a>
-<a href="https://www.tkosuites.com/blog" style="color: #005c9f; text-decoration: none; text-transform: uppercase; padding: 9px 5px">Blog</a>
-<a href="https://www.tkosuites.com/login" style="color: #005c9f; text-decoration: none; text-transform: uppercase; padding: 9px 5px; margin-left: 13px; display: flex; align-items: center; gap: 8px">Login <img src="images/icon-login.png" alt="" style="width: 15px; height: auto; display: block"></a>
-<a href="https://partners.flexspace.ai/offerings/catalog/tko-suites" style="background: #005c9f; color: #ffffff; text-decoration: none; text-transform: uppercase; padding: 9px 5px; margin-left: 7px; min-width: 101px; box-sizing: border-box; text-align: center">Book Space</a>
-</nav>
-</div>
+<!-- ===== SITE HEADER (new navigation, same as the homepage) ===== -->
+<header class="site-header">
+  <div class="header-bar">
+    <a class="logo" href="https://www.tkosuites.com"><img src="images/tko-logo-header.png" alt="TKO Suites home" width="180" height="23"></a>
+    <nav class="main-nav" aria-label="Main">
+      <button class="nav-link" id="loc-btn" type="button" aria-expanded="false" aria-controls="loc-panel">Locations <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="nav-link" href="https://www.tkosuites.com/office-space">Private offices</a>
+      <a class="nav-link" href="https://www.tkosuites.com/virtual-spaces">Virtual offices</a>
+      <a class="nav-link" href="https://www.tkosuites.com/meeting-room">Meeting rooms</a>
+      <a class="nav-link" href="https://www.tkosuites.com/enterprise">Enterprise</a>
+      <a class="nav-link" href="https://www.tkosuites.com/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="account" href="https://www.tkosuites.com/login" aria-label="Log in"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+      <a class="btn btn-book" href="https://partners.flexspace.ai/offerings/catalog/tko-suites">Book a space</a>
+      <button class="menu-toggle" id="menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+  <div class="loc-panel" id="loc-panel">
+    <div class="loc-panel-inner">
+      <p class="loc-title">Office space in 16 states and Washington, D.C.</p>
+      <div class="loc-grid">
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/arizona">Arizona</a><ul><li><a href="https://www.tkosuites.com/office-space/arizona">Phoenix</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/colorado">Colorado</a><ul><li><a href="https://www.tkosuites.com/location/Denver">Denver</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/delaware">Delaware</a><ul><li><a href="https://www.tkosuites.com/office-space/delaware">Wilmington</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/district-of-columbia">District of Columbia</a><ul><li><a href="https://www.tkosuites.com/location/washington-dc">Washington</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/florida">Florida</a><ul><li><a href="https://www.tkosuites.com/location/Orlando">Orlando</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/georgia">Georgia</a><ul><li><a href="https://www.tkosuites.com/office-space/georgia">Atlanta</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/indiana">Indiana</a><ul><li><a href="https://www.tkosuites.com/office-space/indiana">Indianapolis</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/kentucky">Kentucky</a><ul><li><a href="https://www.tkosuites.com/location/Louisville">Louisville</a></li><li><a href="https://www.tkosuites.com/location/Lexington">Lexington</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/maryland">Maryland</a><ul><li><a href="https://www.tkosuites.com/location/rockville">Rockville</a></li><li><a href="https://www.tkosuites.com/location/lanham">Lanham</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/new-york">New York</a><ul><li><a href="https://www.tkosuites.com/office-space/new-york">New York</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/north-carolina">North Carolina</a><ul><li><a href="https://www.tkosuites.com/location/raleigh">Raleigh</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/ohio">Ohio</a><ul><li><a href="https://www.tkosuites.com/location/Columbus">Columbus</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/pennsylvania">Pennsylvania</a><ul><li><a href="https://www.tkosuites.com/location/Philadelphia">Philadelphia</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/south-carolina">South Carolina</a><ul><li><a href="https://www.tkosuites.com/location/Greenville">Greenville</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/tennessee">Tennessee</a><ul><li><a href="https://www.tkosuites.com/location/knoxville">Knoxville</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/texas">Texas</a><ul><li><a href="https://www.tkosuites.com/location/houston-2">Houston</a></li></ul></div>
+<div class="loc-state"><a class="state" href="https://www.tkosuites.com/office-space/virginia">Virginia</a><ul><li><a href="https://www.tkosuites.com/location/tysons">McLean</a></li><li><a href="https://www.tkosuites.com/location/arlington">Arlington</a></li></ul></div>
+      </div>
+      <a class="loc-all" href="https://www.tkosuites.com/results">View all locations</a>
+    </div>
+  </div>
 </header>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="header-bar">
+    <a class="logo" href="https://www.tkosuites.com"><img src="images/tko-logo-header.png" alt="TKO Suites home" width="180" height="23"></a>
+    <button class="menu-toggle" id="menu-close" type="button" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <ul class="mm-list">
+    <li><button class="mm-acc" id="mm-loc" type="button" aria-expanded="false" aria-controls="mm-states">Locations <svg width="14" height="8" viewBox="0 0 14 8" fill="none" aria-hidden="true"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="mm-states" id="mm-states">
+<li><a href="https://www.tkosuites.com/office-space/arizona">Arizona</a></li>
+<li><a href="https://www.tkosuites.com/office-space/colorado">Colorado</a></li>
+<li><a href="https://www.tkosuites.com/office-space/delaware">Delaware</a></li>
+<li><a href="https://www.tkosuites.com/office-space/district-of-columbia">District of Columbia</a></li>
+<li><a href="https://www.tkosuites.com/office-space/florida">Florida</a></li>
+<li><a href="https://www.tkosuites.com/office-space/georgia">Georgia</a></li>
+<li><a href="https://www.tkosuites.com/office-space/indiana">Indiana</a></li>
+<li><a href="https://www.tkosuites.com/office-space/kentucky">Kentucky</a></li>
+<li><a href="https://www.tkosuites.com/office-space/maryland">Maryland</a></li>
+<li><a href="https://www.tkosuites.com/office-space/new-york">New York</a></li>
+<li><a href="https://www.tkosuites.com/office-space/north-carolina">North Carolina</a></li>
+<li><a href="https://www.tkosuites.com/office-space/ohio">Ohio</a></li>
+<li><a href="https://www.tkosuites.com/office-space/pennsylvania">Pennsylvania</a></li>
+<li><a href="https://www.tkosuites.com/office-space/south-carolina">South Carolina</a></li>
+<li><a href="https://www.tkosuites.com/office-space/tennessee">Tennessee</a></li>
+<li><a href="https://www.tkosuites.com/office-space/texas">Texas</a></li>
+<li><a href="https://www.tkosuites.com/office-space/virginia">Virginia</a></li>
+        <li class="all"><a href="https://www.tkosuites.com/results">View all locations</a></li>
+      </ul></li>
+    <li><a href="https://www.tkosuites.com/office-space">Private offices</a></li>
+    <li><a href="https://www.tkosuites.com/virtual-spaces">Virtual offices</a></li>
+    <li><a href="https://www.tkosuites.com/meeting-room">Meeting rooms</a></li>
+    <li><a href="https://www.tkosuites.com/enterprise">Enterprise</a></li>
+    <li><a href="https://www.tkosuites.com/contact">Contact</a></li>
+  </ul>
+  <div class="mm-actions">
+    <a class="btn btn-book" href="https://partners.flexspace.ai/offerings/catalog/tko-suites">Book a space</a>
+    <a class="mm-login" href="https://www.tkosuites.com/login"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Log in</a>
+  </div>
+</div>
+<!-- ===== END SITE HEADER ===== -->
 
 <!-- Hero -->
 <section style="background: linear-gradient(135deg, #112d63 0%, #075a99 55%, #157dc1 100%); color: #ffffff; padding: 64px 24px 72px">
@@ -467,5 +535,6 @@ a{color:#165cb3}a:hover{color:#112d63}
 
 </div>
 
+<script src="js/nav.js"></script>
 </body>
 </html>
